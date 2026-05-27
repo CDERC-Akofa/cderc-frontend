@@ -1,0 +1,66 @@
+<section class="page">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Angular API Frontend</p>
+      <h1>CDERC API Explorer</h1>
+    </div>
+    <span class="status" [class.status--success]="state() === 'success'" [class.status--error]="state() === 'error'">
+      {{ statusLabel() }}
+    </span>
+  </header>
+
+  <section class="workspace" aria-label="API Anfrage">
+    <form class="request-panel" (ngSubmit)="send()">
+      <label>
+        API Basis-URL
+        <input type="text" [value]="apiUrl" readonly>
+      </label>
+
+      <div class="endpoint-row">
+        <label>
+          Methode
+          <select name="method" [(ngModel)]="method">
+            @for (item of methods; track item) {
+              <option [ngValue]="item">{{ item }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="path-field">
+          Endpoint
+          <input
+            name="path"
+            type="text"
+            placeholder="z. B. users oder auth/login"
+            [(ngModel)]="path"
+          >
+        </label>
+      </div>
+
+      <label>
+        JSON Body / Query Parameter
+        <textarea name="body" rows="12" [(ngModel)]="body"></textarea>
+      </label>
+
+      <button type="submit" [disabled]="state() === 'loading'">
+        Anfrage senden
+      </button>
+    </form>
+
+    <section class="response-panel" aria-label="API Antwort">
+      <div class="panel-header">
+        <h2>Antwort</h2>
+      </div>
+
+      @if (error()) {
+        <pre class="error-output">{{ error() }}</pre>
+      } @else if (response()) {
+        <pre>{{ response() | json }}</pre>
+      } @else {
+        <div class="empty-state">
+          <p>Noch keine Antwort.</p>
+        </div>
+      }
+    </section>
+  </section>
+</section>

@@ -1,0 +1,44 @@
+<section class="login-page">
+  <div class="brand-panel">
+    <p class="eyebrow">CDERC CSMS</p>
+    <h1>Anmelden</h1>
+    <p class="intro">Verwalte Kinder, Organisationen und Benutzer ueber die angebundene CDERC API.</p>
+  </div>
+
+  <form class="login-form" (ngSubmit)="login()">
+    <div class="form-header">
+      <h2>Login</h2>
+      <p>API: localhost:30007</p>
+    </div>
+
+    <label>
+      E-Mail
+      <input
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="name@example.com"
+        [(ngModel)]="email"
+      >
+    </label>
+
+    <label>
+      Passwort
+      <input
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Passwort"
+        [(ngModel)]="password"
+      >
+    </label>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Anmeldung laeuft...' : 'Einloggen' }}
+    </button>
+  </form>
+</section>
