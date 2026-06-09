@@ -1,0 +1,33 @@
+<section class="dashboard">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">CDERC CSMS</p>
+      <h1>Dashboard</h1>
+    </div>
+    <div class="actions">
+      <a routerLink="/api-explorer">API Explorer</a>
+      <button type="button" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <p class="notice">Dashboard wird geladen...</p>
+  } @else if (error()) {
+    <p class="notice notice--error">{{ error() }}</p>
+  } @else {
+    <section class="stats" aria-label="Uebersicht">
+      <article>
+        <span>Kinder</span>
+        <strong>{{ childCount() }}</strong>
+      </article>
+      <article>
+        <span>Organisationen</span>
+        <strong>{{ organizationCount() }}</strong>
+      </article>
+      <article>
+        <span>Benutzer</span>
+        <strong>{{ userCount() }}</strong>
+      </article>
+    </section>
+  }
+</section>
